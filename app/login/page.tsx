@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { supabase } from "@/lib/supabase/client";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
@@ -10,10 +10,13 @@ import Button from "@/components/button";
 export default function Login() {
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
+    const [errorMessage, setErrorMessage] = useState("");
     const router = useRouter();
 
     async function handleSubmit(e: React.SyntheticEvent<HTMLFormElement>) {
         e.preventDefault();
+
+        setErrorMessage("");
 
         const { data, error } = await supabase.auth.signInWithPassword({
             email,
@@ -22,12 +25,25 @@ export default function Login() {
 
         if (error) {
             console.error(error.message);
+            setErrorMessage("E-mail ou senha inválidos.");
             return;
         }
 
         console.log("Usuário logado:", data);
-        router.push("/notes");
+        router.replace("/notes");
     }
+
+    useEffect(() => {
+        const checkSession = async () => {
+            const { data } = await supabase.auth.getSession();
+
+            if (data.session) {
+                router.replace("/notes");
+            }
+        };
+
+        checkSession();
+    }, [router]);
 
     return (
         <main className="min-h-screen flex items-center justify-center px-4 pt-10 sm:pt-0">
@@ -59,6 +75,12 @@ export default function Login() {
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                 />
+
+                {errorMessage && (
+                    <p className="text-sm text-red-500 text-center">
+                        {errorMessage}
+                    </p>
+                )}
 
                 {/* Button */}
                 <Button type="submit" className="hover:bg-gray-700">
