@@ -1,0 +1,55 @@
+"use client";
+
+import { useState } from "react";
+import Input from "@/components/Input";
+import Button from "@/components/button";
+
+export default function Login() {
+    const [email, setEmail] = useState("");
+    const [password, setPassword] = useState("");
+
+    function handleSubmit(e: React.FormEvent) {
+        e.preventDefault();
+        // Conectar com o supabase depois
+        console.log({ email, password });
+    }
+
+    return (
+        <main className="min-h-screen flex items-center justify-center px-4 pt-10 sm:pt-0">
+            <form
+                onSubmit={handleSubmit}
+                className="flex flex-col gap-4 w-full max-w-sm mx-4 p-6 border rounded-lg"
+            >
+                {/* Title */}
+                <h1 className="text-2xl font-semibold text-center">
+                    Entrar
+                </h1>
+
+                {/* E-mail */}
+                <Input
+                    label="E-mail"
+                    id="email"
+                    type="email"
+                    placeholder="Insira seu e-mail"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                />
+
+                {/* Password */}
+                <Input
+                    label="Senha"
+                    id="password"
+                    type="password"
+                    placeholder="Insira sua senha"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                />
+
+                {/* Button */}
+                <Button type="submit" className="hover:bg-gray-700">
+                    Entrar
+                </Button>
+            </form>
+        </main>
+    );
+}

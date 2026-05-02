@@ -3,12 +3,16 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
 serve(async (req) => {
   try {
-    const { note_id, user_id, content } = await req.json();
+    const body = await req.json();
 
-    if (!note_id || !user_id || !content){
+    const note_id = body.note_id ?? body.record?.id;
+    const user_id = body.user_id ?? body.record?.user_id;
+    const content = body.content ?? body.record?.content;
+
+    if (!note_id || !user_id || !content) {
       return Response.json(
-        {error: "Missing note_id, user_id or content"},
-        {status: 400}
+        { error: "Missing note_id, user_id or content" },
+        { status: 400 }
       );
     }
 
@@ -49,17 +53,17 @@ serve(async (req) => {
     const supabase = createClient(supabaseUrl, serviceRoleKey);
 
     const { error } = await supabase
-  .from("note_embeddings")
-  .upsert(
-    {
-      note_id,
-      user_id,
-      embedding,
-      content_snapshot: content,
-      updated_at: new Date().toISOString(),
-    },
-    { onConflict: "note_id" }
-  );
+      .from("note_embeddings")
+      .upsert(
+        {
+          note_id,
+          user_id,
+          embedding,
+          content_snapshot: content,
+          updated_at: new Date().toISOString(),
+        },
+        { onConflict: "note_id" }
+      );
 
     if (error) {
       return Response.json(
