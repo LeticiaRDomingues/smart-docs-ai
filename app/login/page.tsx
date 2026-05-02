@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import Input from "@/components/Input";
 import Button from "@/components/button";
 
@@ -49,6 +50,12 @@ export default function Login() {
                 <Button type="submit" className="hover:bg-gray-700">
                     Entrar
                 </Button>
+                <p className="text-sm text-center text-gray-400">
+                    Ainda não tem uma conta?{" "}
+                    <Link href="/register" className="underline hover:text-white transition">
+                        Cadastre-se
+                    </Link>
+                </p>
             </form>
         </main>
     );
