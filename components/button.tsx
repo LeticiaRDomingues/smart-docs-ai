@@ -9,7 +9,7 @@ export default function Button({ children, isLoading = false, className, ...prop
     return (
         <button
             disabled={isLoading || props.disabled}
-            className={`px-4 py-2 rounded-md bg-gray-800 text-white ${className}`}
+            className={`px-4 py-2 rounded-md bg-gray-700 text-white ${className}`}
             {...props}
         >
             {isLoading ? "Carregando..." : children}
