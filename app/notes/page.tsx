@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabase/client";
 import Button from "@/components/Button";
 import NoteCard from "@/components/NoteCard";
+import AppMenu from "@/components/AppMenu";
 import Link from "next/link";
 
 type Note = {
@@ -58,12 +59,16 @@ export default function Notes() {
     return (
         <main className="min-h-screen text-white">
             <header className="sticky top-0 z-20 border-b border-zinc-900 bg-black/80 backdrop-blur-md">
-                <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-6 py-4">
-                    <div>
-                        <h1 className="text-3xl font-semibold">Minhas notas</h1>
-                        <p className="text-sm text-gray-400">
-                            Gerencie sua base de conhecimento semântica.
-                        </p>
+                <div className="flex h-24 w-full items-center justify-between px-6">
+                    <div className="flex items-center gap-5">
+                        <AppMenu />
+
+                        <div>
+                            <h1 className="text-3xl font-semibold">Minhas notas</h1>
+                            <p className="text-sm text-gray-400">
+                                Gerencie sua base de conhecimento semântica.
+                            </p>
+                        </div>
                     </div>
 
                     <Link href="/notes/new">
