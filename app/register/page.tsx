@@ -41,6 +41,11 @@ export default function Register() {
             return;
         }
 
+        if (!isPasswordValid) {
+            setErrorMessage("A senha precisa ter pelo menos 8 caracteres, incluindo maiúscula, minúscula, número e símbolo.");
+            return;
+        }
+
         if (!confirmPassword) {
             setErrorMessage("Confirme sua senha.");
             return;
@@ -177,7 +182,7 @@ export default function Register() {
                 )}
 
                 {/* Button */}
-                <Button type="submit" className="hover:bg-gray-700" disabled={!email || !isPasswordValid || password !== confirmPassword}>
+                <Button type="submit" className="hover:bg-gray-700">
                     Cadastrar
                 </Button>
                 <p className="text-sm text-center text-gray-400">
