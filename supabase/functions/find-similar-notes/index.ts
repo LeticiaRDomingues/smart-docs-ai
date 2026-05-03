@@ -14,7 +14,7 @@ serve(async (req) => {
   }
 
   try {
-    const { content } = await req.json();
+    const { content, excludeNoteId } = await req.json();
 
     if (!content) {
       return Response.json(
@@ -68,7 +68,7 @@ serve(async (req) => {
 
     const { data, error } = await supabase.rpc("match_notes", {
       query_embedding: embedding,
-      match_count: 1,
+      match_count: 3,
       similarity_threshold: 0.3,
     });
 
@@ -79,10 +79,15 @@ serve(async (req) => {
       );
     }
 
+    const filteredData = excludeNoteId
+      ? data?.filter((note) => note.note_id !== excludeNoteId)
+      : data;
+
     return Response.json(
-      { data },
-      { headers: corsHeaders }
+      { data: filteredData },
+      { headers: corsHeaders }  
     );
+
   } catch (error) {
     return Response.json(
       { error: error instanceof Error ? error.message : "Unknown error" },

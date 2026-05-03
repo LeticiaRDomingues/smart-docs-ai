@@ -10,6 +10,7 @@ type NoteFormProps = {
     initialTitle?: string;
     initialContent?: string;
     loading?: boolean;
+    noteId?: string;
     onSubmit: (title: string, content: string) => void;
     onCancel: () => void;
     onDelete?: () => void;
@@ -27,6 +28,7 @@ export default function NoteForm({
     initialTitle = "",
     initialContent = "",
     loading = false,
+    noteId,
     onSubmit,
     onCancel,
     onDelete,
@@ -45,9 +47,13 @@ export default function NoteForm({
 
         const timer = setTimeout(async () => {
             setCheckingSimilar(true);
+            setSimilarNote(null);
 
             const { data, error } = await supabase.functions.invoke("find-similar-notes", {
-                body: { content },
+                body: {
+                    content,
+                    excludeNoteId: noteId,
+                },
             });
 
             if (error) {
@@ -63,7 +69,7 @@ export default function NoteForm({
         }, 700);
 
         return () => clearTimeout(timer);
-    }, [content]);
+    }, [content, noteId]);
 
     return (
         <main className="min-h-screen bg-black text-white px-16 py-8">
@@ -97,7 +103,7 @@ export default function NoteForm({
                 <div className="mt-3 rounded-md border border-yellow-700 bg-yellow-950/30 p-3 text-sm text-yellow-200">
                     Parece que já existe uma nota similar a esta:{" "}
                     <Link
-                        href={`/notes/${similarNote.note_id}`}
+                        href={`/notes/${similarNote.note_id}/edit`}
                         className="underline hover:text-yellow-100"
                     >
                         {similarNote.title || "Ver nota"}
