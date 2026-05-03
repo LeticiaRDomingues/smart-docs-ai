@@ -5,7 +5,7 @@ import { supabase } from "@/lib/supabase/client";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import Input from "@/components/Input";
-import Button from "@/components/button";
+import Button from "@/components/Button";
 
 export default function Register() {
     const [email, setEmail] = useState("");
@@ -38,6 +38,11 @@ export default function Register() {
 
         if (!password) {
             setErrorMessage("A senha é obrigatória.");
+            return;
+        }
+
+        if (!isPasswordValid) {
+            setErrorMessage("A senha precisa ter pelo menos 8 caracteres, incluindo maiúscula, minúscula, número e símbolo.");
             return;
         }
 
@@ -177,7 +182,7 @@ export default function Register() {
                 )}
 
                 {/* Button */}
-                <Button type="submit" className="hover:bg-gray-700" disabled={!email || !isPasswordValid || password !== confirmPassword}>
+                <Button type="submit" className="hover:bg-gray-700">
                     Cadastrar
                 </Button>
                 <p className="text-sm text-center text-gray-400">

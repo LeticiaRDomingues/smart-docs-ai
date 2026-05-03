@@ -5,7 +5,7 @@ import { supabase } from "@/lib/supabase/client";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import Input from "@/components/Input";
-import Button from "@/components/button";
+import Button from "@/components/Button";
 
 export default function Login() {
     const [email, setEmail] = useState("");
