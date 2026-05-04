@@ -56,14 +56,16 @@ export default function Register() {
             return;
         }
 
+        const siteUrl =
+            process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+
         const { data, error } = await supabase.auth.signUp({
             email,
             password,
             options: {
-                emailRedirectTo: "http://localhost:3000/auth/callback",
+                emailRedirectTo: `${siteUrl}/auth/callback`,
             },
         });
-
         if (error) {
             console.error(error.message);
 
