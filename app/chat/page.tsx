@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
+import { supabase } from "@/lib/supabase/client";
 import ChatInput from "@/components/ChatInput";
 import AppMenu from "@/components/AppMenu";
 
@@ -35,6 +36,20 @@ export default function Chat() {
         setInput("");
     }
 
+    useEffect(() => {
+        console.log("Chat page carregou");
+
+        const getToken = async () => {
+            const { data, error } = await supabase.auth.getSession();
+
+            console.log("SESSION DATA:", data);
+            console.log("SESSION ERROR:", error);
+            console.log("TOKEN:", data.session?.access_token);
+        };
+
+        getToken();
+    }, []);
+
     return (
         <main className="h-screen flex flex-col bg-black text-white">
             <div className="p-4 shrink-0">
@@ -47,8 +62,8 @@ export default function Chat() {
                         <div
                             key={i}
                             className={`max-w-[80%] rounded-xl px-4 py-2 ${msg.role === "user"
-                                    ? "self-end bg-zinc-800"
-                                    : "self-start bg-zinc-900"
+                                ? "self-end bg-zinc-800"
+                                : "self-start bg-zinc-900"
                                 }`}
                         >
                             {msg.content}

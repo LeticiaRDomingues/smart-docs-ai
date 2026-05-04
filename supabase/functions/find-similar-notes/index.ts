@@ -69,7 +69,7 @@ serve(async (req) => {
     const { data, error } = await supabase.rpc("match_notes", {
       query_embedding: embedding,
       match_count: 3,
-      similarity_threshold: 0.3,
+      similarity_threshold: 0.5,
     });
 
     if (error) {
