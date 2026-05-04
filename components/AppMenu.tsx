@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabase/client";
@@ -8,6 +8,19 @@ import { supabase } from "@/lib/supabase/client";
 export default function AppMenu() {
     const [open, setOpen] = useState(false);
     const router = useRouter();
+    const [email, setEmail] = useState<string | null>(null);
+
+    useEffect(() => {
+        const getUser = async () => {
+            const {
+                data: { user },
+            } = await supabase.auth.getUser();
+
+            setEmail(user?.email ?? null);
+        };
+
+        getUser();
+    }, []);
 
     const handleLogout = async () => {
         await supabase.auth.signOut();
@@ -30,9 +43,17 @@ export default function AppMenu() {
                 </div>
             </button>
 
-            {/* DROPDOWN */}
             {open && (
-                <div className="absolute left-0 top-12 z-50 w-44 rounded-lg border border-zinc-800 bg-zinc-950 p-2 shadow-lg">
+                <div className="absolute left-0 top-12 z-50 w-56 rounded-lg border border-zinc-800 bg-zinc-950 p-2 shadow-lg">
+                    {email && (
+                        <div className="mb-2 border-b border-zinc-800 px-3 pb-2">
+                            <p className="text-xs text-zinc-500">Logada como</p>
+                            <p className="truncate text-sm text-zinc-300 font-medium">
+                                {email}
+                            </p>
+                        </div>
+                    )}
+
                     <Link
                         href="/notes"
                         className="block rounded-md px-3 py-2 text-sm text-gray-300 hover:bg-zinc-800 hover:text-white"

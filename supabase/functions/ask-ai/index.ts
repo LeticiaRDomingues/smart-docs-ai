@@ -12,7 +12,7 @@ serve(async (req) => {
   }
 
   try {
-    const { question } = await req.json();
+    const { question, messages = [] } = await req.json();
 
     if (!question) {
       return Response.json(
@@ -67,7 +67,7 @@ serve(async (req) => {
     const { data: matches, error: matchError } = await supabase.rpc("match_notes", {
       query_embedding: embedding,
       match_count: 5,
-      similarity_threshold: 0.5,
+      similarity_threshold: 0.35,
     });
 
     if (matchError) {
@@ -105,16 +105,25 @@ Conteúdo: ${note.content_snapshot ?? note.content}`;
         model: "gpt-4o-mini",
         temperature: 0.2,
         messages: [
-          {
-            role: "system",
-            content:
-              "Você é o assistente do SmartDocs.ai. Responda em português do Brasil, usando apenas as notas fornecidas como contexto. Se a resposta não estiver nas notas, diga que não encontrou informação suficiente nas notas.",
-          },
-          {
-            role: "user",
-            content: `Contexto das notas:\n\n${context}\n\nPergunta:\n${question}`,
-          },
-        ],
+  {
+    role: "system",
+    content:
+      "Você é o assistente do SmartDocs.ai. Responda em português do Brasil. Use as notas fornecidas como fonte principal. Também considere o histórico da conversa para entender referências como 'isso', 'esse conceito', 'essa nota' ou 'explique melhor'. Se a informação não estiver nas notas nem no histórico, diga que não encontrou informação suficiente.",
+  },
+  {
+    role: "user",
+    content: `
+      Histórico da conversa:
+      ${messages.map((m) => `${m.role}: ${m.content}`).join("\n")}
+
+      Notas encontradas:
+      ${context}
+
+      Pergunta atual:
+      ${question}
+      `,
+        },
+      ],
       }),
     });
 
