@@ -47,7 +47,7 @@ export default function AppMenu() {
                 <div className="absolute left-0 top-12 z-50 w-56 rounded-lg border border-zinc-800 bg-zinc-950 p-2 shadow-lg">
                     {email && (
                         <div className="mb-2 border-b border-zinc-800 px-3 pb-2">
-                            <p className="text-xs text-zinc-500">Logada como</p>
+                            <p className="text-xs text-zinc-500">Logado(a) como</p>
                             <p className="truncate text-sm text-zinc-300 font-medium">
                                 {email}
                             </p>

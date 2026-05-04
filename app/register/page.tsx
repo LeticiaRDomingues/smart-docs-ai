@@ -66,6 +66,7 @@ export default function Register() {
                 emailRedirectTo: `${siteUrl}/auth/callback`,
             },
         });
+
         if (error) {
             console.error(error.message);
 
