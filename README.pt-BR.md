@@ -16,7 +16,7 @@ O projeto combina gerenciamento de notas, busca semântica, embeddings, autentic
 
 ## 🚀 Demonstração
 
-[Acessar o projeto](https://smart-docs-fmu0wz9wx-leticiardomingues-projects.vercel.app)
+[Acessar o projeto](https://smart-docs-ai-kappa.vercel.app)
 
 ---
 
