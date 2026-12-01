@@ -16,7 +16,7 @@ The project combines note management, semantic search, embeddings, authenticatio
 
 ## 🚀 Live Demo
 
-[Access the project](https://smart-docs-fmu0wz9wx-leticiardomingues-projects.vercel.app)
+[Access the project](https://smart-docs-ai-kappa.vercel.app)
 
 ---
 
